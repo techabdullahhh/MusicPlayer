@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Modern Web Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="player-card">
+    <h1>🎵 <span>Web Music Player</span></h1>
+
+    <!-- Search -->
+    <input id="search" type="text" placeholder="🔍 Search songs...">
+
+    <!-- Playlist -->
+    <ul id="playlist"></ul>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="prev">⏮</button>
+      <button id="play">▶</button>
+      <button id="next">⏭</button>
+    </div>
+
+    <!-- Volume -->
+    <div class="volume">
+      <label>🔊</label>
+      <input id="volume" type="range" min="0" max="1" step="0.1" value="1">
+    </div>
+
+    <!-- Audio -->
+    <audio id="audio"></audio>
+  </div>
+
+<script>
+const songs = [
+  { title: "Hubby Trance", artist: "Diddy", src: "music/hubbytrance-148642.mp3", genre: "Trance" }
+];
+
+
+let currentIndex = 0;
+const audio = document.getElementById("audio");
+const playlistEl = document.getElementById("playlist");
+const searchEl = document.getElementById("search");
+
+function renderPlaylist(filter = "") {
+  playlistEl.innerHTML = "";
+  songs
+    .filter(s => s.title.toLowerCase().includes(filter.toLowerCase()))
+    .forEach((song, index) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${song.title}</strong> <span>${song.artist}</span> <em>${song.genre}</em>`;
+      li.className = index === currentIndex ? 'active' : '';
+      li.onclick = () => playSong(index);
+      playlistEl.appendChild(li);
+    });
+}
+
+function playSong(index) {
+  currentIndex = index;
+  audio.src = songs[currentIndex].src;
+  audio.play();
+  document.getElementById("play").textContent = "⏸";
+  renderPlaylist(searchEl.value);
+}
+
+document.getElementById("play").onclick = () => {
+  if (audio.paused) { audio.play(); document.getElementById("play").textContent = "⏸"; }
+  else { audio.pause(); document.getElementById("play").textContent = "▶"; }
+};
+document.getElementById("prev").onclick = () => playSong((currentIndex - 1 + songs.length) % songs.length);
+document.getElementById("next").onclick = () => playSong((currentIndex + 1) % songs.length);
+document.getElementById("volume").oninput = e => audio.volume = e.target.value;
+searchEl.oninput = e => renderPlaylist(e.target.value);
+
+renderPlaylist();
+</script>
+</body>
+</html>

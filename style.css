@@ -1,0 +1,100 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+  }
+  
+  /* Glass effect */
+  .player-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 25px;
+    width: 350px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+  }
+  
+  h1 {
+    color: #00eaff;
+    font-weight: bold;
+  }
+  
+  input[type="text"] {
+    width: 90%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.8);
+    color: black;
+  }
+  
+  /* Playlist */
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    max-height: 160px;
+    overflow-y: auto;
+  }
+  
+  ul li {
+    background: rgba(255, 255, 255, 0.15);
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  ul li:hover {
+    background: rgba(0, 234, 255, 0.4);
+    transform: scale(1.02);
+  }
+  
+  ul li.active {
+    background: #00eaff;
+    color: #111;
+  }
+  
+  ul li em {
+    font-size: 12px;
+    opacity: 0.8;
+  }
+  
+  /* Buttons */
+  .controls button {
+    background: #00eaff;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 18px;
+    transition: background 0.3s ease;
+  }
+  
+  .controls button:hover {
+    background: #00bcd4;
+  }
+  
+  /* Volume */
+  .volume {
+    margin-top: 10px;
+  }
+  
+  input[type="range"] {
+    width: 150px;
+  }
+  
